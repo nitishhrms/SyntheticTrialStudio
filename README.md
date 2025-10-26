@@ -1,31 +1,67 @@
-# Synthetic Clinical Trial Generator — Cal Hacks 12 (Regeneron Tech Prize)
+# SynthTrial Studio
 
-This starter kit gives you:
-- A **pilot vitals CSV** and **SDTM AE TSV**
-- A **pandas validator** to check constraints
-- A tiny **Streamlit app** to view, validate, and download
-- Docs and folder structure aligned to the judging rubric
+Constraint-aware synthetic EDC for clinical trials—featuring data generation (rules/LLM/generative), YAML edit checks, auto-repair, what-if efficacy simulation, RBQM site roll-ups, TMF helpers, SDTM export, and CSR draft generation—all in a single Streamlit app.
 
-## Quickstart
+> Demo preset: **Solid Tumor (Immuno-Oncology)** with optional oncology AEs & ORR helper.  
+> All data is **synthetic-only** (uploads are linted to block likely PHI).
+
+## ✨ Highlights
+
+- **Synthetic EDC generation**
+  - Rules-based generator with clinical constraints
+  - LLM generator (OpenAI) with schema-locked CSV and auto-repair loop
+  - Generative MVN sampler (learns per Visit×Arm mean/cov from pilot/current data)
+  - (Prototype) Diffusion DDPM tabular model (code scaffold included; Torch optional)
+
+- **Quality & safety**
+  - YAML **Edit Check Studio**
+  - **Auto-repair** for range and logic fixes
+  - **PHI lint** on uploads
+
+- **Analysis & reporting**
+  - Week-12 efficacy tiles (means, effect, SE, p-value)
+  - **What-If simulator**
+  - **RBQM dashboard**
+  - **CSR Draft** generator
+  - **SDTM VS export**
+
+- **TMF helpers**
+  - Investigator DB and SIV Log renderers
+  - One-click **submission ZIP** packaging
+
+## 🧱 Project structure
+
+```
+.
+├─ app/
+│  └─ app.py
+├─ data/
+├─ docs/
+├─ README.md
+└─ LICENSE
+```
+
+## 🛠️ Installation
+
 ```bash
+git clone https://github.com/<you>/synthtrial-studio.git
+cd synthtrial-studio
+python -m venv .venv
+source .venv/bin/activate
+pip install -U pip
 pip install -r requirements.txt
+```
+
+## 🚀 Run
+
+```bash
 streamlit run app/app.py
 ```
 
-Outputs are in `data/`. All EDC/SDTM data here are **synthetic** (no PHI).
+## 📦 Requirements
 
-## Structure
-```
-app/                # Streamlit app
-checks/             # Validation script
-data/pilot          # Small sample datasets
-data/final          # Room for scaled datasets
-docs/               # Privacy, PRD, etc.
-raw/                # Public registry metadata (optional)
-schemas/            # Column specs
-constraints.md      # Statistical & clinical rules
-scope.md            # Trial scope (indication, phase, N, visits)
-```
+See `requirements.txt` for the dependency list.
 
-## Privacy
-All data are synthetic. The sample metadata folders are placeholders for **public** registry data only.
+## ⚠️ Disclaimer
+
+This project is for **development/demo** only. Data is synthetic; do **not** use for clinical decision-making or patient care.
